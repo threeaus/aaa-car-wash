@@ -1,0 +1,7 @@
+// play.mjs <车> <洗法 0-2> [从第几处] [到第几处] [车漆]：机器人照着站位一路洗过去，报每处用时，卡住就截图。环境变量 PT=touch 按手指算（水枪落点抬到手指上方），默认按鼠标
+import {boot,bot,setCar,stocked} from './lib.mjs';
+export default async c=>{const [car='sedan',pl=0,k0=0,k1=1e9,cars=0]=c.args.map((a,i)=>i?+a:a),p=c.page,T0=Date.now(),max=(+(process.env.MAXT||90)-14)*1000;const sh=await boot(c);if(car!=='sedan'||cars)await setCar(p,car,cars);await stocked(p);await p.evaluate(([k,pl])=>{ST(k,0,2,pl);window.L={}},[k0,pl]);await stocked(p);await bot(p);await p.evaluate(t=>{window.PT=t},process.env.PT||'mouse');let r;
+ for(;;){r=await p.evaluate(k1=>{L.until=k1;PROBES();const r=BOT(3,L);return {end:!!r.end,stuck:!!r.stuck}},k1);if(r.end||r.stuck||Date.now()-T0>max)break}
+ const o=await p.evaluate(()=>({ops:L.log.ops,n:__gameApp.s.tasks.length,k:__gameApp.s.k,i:{...__gameApp.active.info,show:0},rank:__gameApp.rank})),f=x=>+x.toFixed(1);let t=0,w=0;o.ops.forEach(q=>{t+=q.t;w+=q.wait});
+ console.log(`[${process.env.TAG||''}${car} 洗法${pl}] ${r.end?'洗完':r.stuck?'卡住 STUCK':'时间到'} 动手 ${f(t)}s 走位 ${f(w)}s 实际 ${f((Date.now()-T0)/1000)}s 到 ${o.k}/${o.n} 评级 ${JSON.stringify(o.rank)}\n  `+o.ops.map(q=>`${q.k}${q.id}/${q.op} ${f(q.t)}${q.taps?'×'+q.taps:''}${q.stuck!==undefined?' !!'+q.stuck:''}${q.lost?' 看不见:'+q.lost:''}`).join(' | '));
+ if(r.stuck){await p.evaluate(()=>__gameApp.tick(1/60,1));await sh(`stuck_${car}_${pl}_${o.k}`)}else if(r.end){await p.evaluate(()=>{for(let i=0;i<150;i++)__gameApp.tick(1/60,1,false);__gameApp.tick(1/60,1)});await sh(`end_${car}_${pl}`)}}

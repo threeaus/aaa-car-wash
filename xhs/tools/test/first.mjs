@@ -1,0 +1,4 @@
+// 真实开场：从打开到能玩多久，拍开场画面，看有没有报错
+import { mkdirSync } from 'fs'; import { ready } from './kit.mjs';
+export default async (c) => { const p = c.page, t = Date.now(); mkdirSync(c.out, { recursive: true }); await p.goto(c.url); await p.waitForTimeout(250); await p.screenshot({ path: c.out + '/first_boot.png' }); await ready(c); console.log('[开场]', Date.now() - t, 'ms', await p.evaluate(() => JSON.stringify([document.getElementById('boot').className, document.getElementById('tip').textContent, window.__gameApp && __gameApp.view && [__gameApp.view.tier, __gameApp.view.lite, __gameApp.view.level]])));
+  await p.waitForTimeout(1200); await p.screenshot({ path: c.out + '/first_play.png' }); console.log('[调用]', await p.evaluate(() => JSON.stringify(Object.fromEntries(Object.entries(__xhs.calls).map(([k, v]) => [k, v.length]))))); };

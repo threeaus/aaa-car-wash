@@ -1,0 +1,7 @@
+// boot.mjs [限速 Mbps] [车:车漆 …]：逐款车打开，核对开场请求：没有重复、没有清单外的、清单里的都用上了；顺带量开场时间
+import {readFileSync} from 'fs';import path from 'path';import {fileURLToPath} from 'url';import {arc,ready,reopen} from './lib.mjs';
+const X=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..'),B=JSON.parse(readFileSync(X+'/src/boot.json','utf8')),F=JSON.parse(readFileSync(X+'/build/files.json','utf8')),back={};for(const k in F)back[F[k][0]]=k;
+export default async c=>{const p=c.page,mb=+(c.args[0]||0),list=c.args.length>1?c.args.slice(1).map(a=>a.split(':')):['sedan','sport','suv'].flatMap(k=>[0,1,2,3].map(n=>[k,n]));let R=[];p.on('request',r=>{const u=r.url();if(u.includes('/a/'))R.push(back['./'+u.split('/toy/wash/')[1]]||u.split('/').pop())});await p.goto(c.url);await ready(p);
+ if(mb){const s=await p.context().newCDPSession(p);await s.send('Network.enable');await s.send('Network.emulateNetworkConditions',{offline:false,latency:40,downloadThroughput:mb*125000,uploadThroughput:mb*30000})}
+ for(const [car,n] of list){const ms=await reopen(c,arc(car,+n),{},()=>{R=[]}),L=R.filter(u=>!/snd\/|show|fonts\/|^app|^boot/.test(u)),o=await p.evaluate(()=>{const G=__gameApp,v=G.view;return {car:G.s.key,rich:v.tier>0&&!v.lite}}),W=[...B.all,...B[car],...B[car+n][o.rich?0:1]];
+  console.log(`${process.env.TAG||''}${car}${n}${o.car===car?'':' 开错了车 '+o.car}${o.rich?'':' 入门机'} ${ms}ms ${L.length} 个文件 ${(L.reduce((a,u)=>a+F[u][1],0)/1e6).toFixed(1)}MB 重复 ${L.length-new Set(L).size} 清单外 ${L.filter(u=>!W.includes(u)).join()||'无'} 没用上 ${W.filter(u=>!L.includes(u)).join()||'无'}`)}}

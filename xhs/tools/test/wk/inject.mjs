@@ -1,0 +1,6 @@
+// 生成进页面前注入的脚本：假 SDK 直接取 cap.mjs 里那段，两边保证一样。环境变量 ARC 存档、COLD=1 每次重编着色器、SEED 固定随机数、BEAT=1 记下卡住的段
+import fs from 'fs';
+const src = fs.readFileSync(new URL('../cap.mjs', import.meta.url), 'utf8'), a = src.indexOf('await page.addInitScript((M) => {') + 'await page.addInitScript('.length, b = src.indexOf('}, { arc, ver:', a) + 1, fn = src.slice(a, b), arc = process.env.ARC || '';
+const host = `window.ERRS = []; addEventListener('error', (e) => ERRS.push('页面 ' + (e.message || (e.target && e.target.src)))); addEventListener('unhandledrejection', (e) => ERRS.push('承诺 ' + ((e.reason && e.reason.message) || e.reason))); for (const k of ['error', 'warn']) { const f = console[k]; console[k] = function (...q) { ERRS.push(q.map(String).join(' ').slice(0, 300)); return f.apply(this, q); }; }`;
+process.stdout.write(`(${fn})(${JSON.stringify({ arc, ver: 9560123, bad: false, read: '', ios: true, old: false, cold: !!process.env.COLD, seed: +(process.env.SEED || 0) })});\n${host}\n`);
+if (process.env.BEAT) process.stdout.write(`window.__beat = []; { let l = performance.now(); setInterval(() => { const q = performance.now(); if (q - l > 40) __beat.push([Math.round(l), Math.round(q - l)]); l = q; }, 4); }\n`);

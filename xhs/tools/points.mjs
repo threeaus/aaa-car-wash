@@ -1,0 +1,17 @@
+// 判定点投到最终网格的最近三角上（法线要同向），返回按三角排序后的编码输入与误差
+export function snap(L, src, pb, scl, org, ub) {
+  const tri = []; let base = 0; const PM = (1 << pb) - 1, UM = (1 << ub) - 1, cell = scl / 96, H = new Map(), key = (x, y, z) => (x * 512 + y) * 512 + z;
+  for (const m of L) { const w = (v, k) => m.X[m.vp[v] * 3 + k] / PM * scl; for (let t = 0; t < m.I.length / 3; t++) { const c = [0, 1, 2].map((k) => { const v = m.I[t * 3 + k]; return [w(v, 0), w(v, 1), w(v, 2), m.U[v * 2] / UM, m.U[v * 2 + 1] / UM, m.F[v * 3], m.F[v * 3 + 1], m.F[v * 3 + 2]]; }); const id = tri.length; tri.push(c); const lo = [0, 1, 2].map((k) => Math.floor(Math.min(c[0][k], c[1][k], c[2][k]) / cell)), hi = [0, 1, 2].map((k) => Math.floor(Math.max(c[0][k], c[1][k], c[2][k]) / cell)); for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = key(x, y, z), q = H.get(k); if (q) q.push(id); else H.set(k, [id]); } } base += m.I.length / 3; }
+  const n = src.P.length / 4, R = [], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let ed = 0, eu = 0, mx = 0, un = 0, far = 0;
+  for (let i = 0; i < n; i++) {
+    const p = [0, 1, 2].map((k) => src.P[i * 4 + k] / 65535 * scl), N = [0, 1, 2].map((k) => src.N[i * 4 + k] / 32767), uv = [src.U[i * 2] / 65535, src.U[i * 2 + 1] / 65535]; let best = null, bd = 1e9; const c0 = p.map((v) => Math.floor(v / cell)), seen = new Set();
+    for (let r = 1; r <= 3 && !best; r++) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) for (const id of H.get(key(c0[0] + x, c0[1] + y, c0[2] + z)) || []) { if (seen.has(id)) continue; seen.add(id); const [a, b, c] = tri[id];
+      // 最近点（重心坐标，截到三角内）
+      const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a), d1 = dot(ab, ap), d2 = dot(ac, ap); let v, w; const bp = sub(p, b), d3 = dot(ab, bp), d4 = dot(ac, bp), cp = sub(p, c), d5 = dot(ab, cp), d6 = dot(ac, cp), vc = d1 * d4 - d3 * d2, vb = d5 * d2 - d1 * d6, va = d3 * d6 - d5 * d4;
+      if (d1 <= 0 && d2 <= 0) v = w = 0; else if (d3 >= 0 && d4 <= d3) { v = 1; w = 0; } else if (vc <= 0 && d1 >= 0 && d3 <= 0) { v = d1 / (d1 - d3); w = 0; } else if (d6 >= 0 && d5 <= d6) { v = 0; w = 1; } else if (vb <= 0 && d2 >= 0 && d6 <= 0) { v = 0; w = d2 / (d2 - d6); } else if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { w = (d4 - d3) / (d4 - d3 + d5 - d6); v = 1 - w; } else { const q = 1 / (va + vb + vc || 1e-12); v = vb * q; w = vc * q; }
+      const u = 1 - v - w, x_ = (k) => a[k] * u + b[k] * v + c[k] * w, q = [x_(0) - p[0], x_(1) - p[1], x_(2) - p[2]], du = Math.hypot(x_(3) - uv[0], x_(4) - uv[1]), nd = x_(5) * N[0] + x_(6) * N[1] + x_(7) * N[2], s = Math.sqrt(dot(q, q)) + du * 0.6 + (nd < 0.3 ? 0.05 : 0); if (s < bd) { bd = s; best = [id, v, w, Math.sqrt(dot(q, q)), du, nd]; } }
+    if (!best) { far++; continue; } ed += best[3]; eu += best[4]; mx = Math.max(mx, best[3]); if (best[3] > 0.01 || best[4] > 0.01) un++; let a = Math.round(best[1] * 31), b = Math.round(best[2] * 31); if (a + b > 31) b = 31 - a; R.push([best[0], a, b, src.P[i * 4 + 3], src.N[i * 4 + 3], src.M[i]]);
+  }
+  R.sort((a, b) => a[0] - b[0]); const S = { T: R.map((r) => r[0]), B: R.flatMap((r) => [r[1], r[2]]), G: R.map((r) => r[3]), mt: R.map((r) => r[4]), M: R.map((r) => r[5]) };
+  return { n: R.length, S, st: `${R.length}/${n} 均距${(ed / n * 1000).toFixed(2)}mm 最大${(mx * 1000).toFixed(1)} uv均差${(eu / n).toFixed(5)} 偏离${un} 丢${far}` };
+}

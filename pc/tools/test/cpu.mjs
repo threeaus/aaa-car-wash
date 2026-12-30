@@ -1,0 +1,12 @@
+// cpu.mjs <车> <状态,…>：主线程时间花在哪儿（要 DEV=1 的包，函数名才认得出）。前面是整帧、更新、绘制三段各多少毫秒，后面是自身用时最多的函数
+import { boot, bot, setCar, stocked } from './lib.mjs';
+const AT = { jet: [0], wheel: [1, undefined, 1], foam: [2], mitt: [3], rinse: [4], towel: [5], vac: [7], bay: [8] };
+export default async (c) => {
+  const p = c.page; await boot(c); const [car = 'sedan', L = 'jet,towel', N = 150] = c.args; if (car !== 'sedan') await setCar(p, car); await stocked(p); await bot(p); const S = await p.context().newCDPSession(p); await S.send('Profiler.enable'); await S.send('Profiler.setSamplingInterval', { interval: 200 });
+  for (const n of L.split(',')) {
+    const [st, ph, oi = 0] = AT[n]; await p.evaluate(([st, ph, oi]) => { const T = __gameApp.s.tasks; ST(T.findIndex((t) => t.st === st && (ph === undefined || t.ph === ph)), oi, 40, 2); PROBES(); }, [st, ph, oi]); await stocked(p); await p.evaluate(() => { BOT(1.2, { until: 1e9 }); const G = __gameApp; for (const q of [G.s.pk.probe, G.s.pk.wprobe, G.s.interior && G.s.interior.probe]) if (q && q.mode === 'sync') q.mode = 'async'; });
+    await S.send('Profiler.start'); const t = await p.evaluate(async (N) => { const G = __gameApp, V = G.view, d0 = V.draw, A = G.active, gl = V.gl, px = new Uint8Array(4); let d = 0; V.draw = function (...a) { const t = performance.now(); d0.apply(V, a); d += performance.now() - t; }; let all = 0; for (let i = 0; i < N; i++) { const a = i / 60, x = Math.sin(a * 1.7) * 0.45, y = Math.cos(a * 1.1) * 0.35 - 0.1; const t = performance.now(); A.input('pointermove', x, y, (x + 1) / 2 * G.hud.w, (1 - y) / 2 * G.hud.h, { pointerId: 1, timeStamp: t, pointerType: 'mouse' }); G.tick(1 / 60, 1, true); all += performance.now() - t; if (i % 3 === 2) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await new Promise((r) => setTimeout(r, 0)); } } V.draw = d0; return [all / N, (all - d) / N, d / N].map((x) => +x.toFixed(2)); }, +N);
+    const { profile: P } = await S.send('Profiler.stop'), I = new Map(P.nodes.map((q) => [q.id, q])), self = new Map(); let sum = 0; P.samples.forEach((id, i) => { const q = I.get(id), f = q.callFrame, k = f.functionName + ':' + f.lineNumber, dt = P.timeDeltas[i] / 1000; if (['(idle)', '(program)', '(root)'].includes(f.functionName)) return; sum += dt; self.set(k, (self.get(k) || 0) + dt); });
+    console.log(car, n, '整帧/更新/绘制 ms', t.join(' / '), '\n   ', [...self].sort((a, b) => b[1] - a[1]).slice(0, 16).map(([k, v]) => k + ' ' + (v / N).toFixed(2)).join('  ')); await p.evaluate(() => LIFT());
+  }
+};

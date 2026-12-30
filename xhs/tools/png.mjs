@@ -1,0 +1,5 @@
+// 数据图：RGB 每像素 3 字节，前 8 字节为长度与校验
+import fs from 'fs';import zlib from 'zlib';import { sum32 } from '../src/codec.js';
+export function putPng(f, b) { const h = Buffer.alloc(8); h.writeUInt32LE(b.length, 0); h.writeUInt32LE(sum32(b), 4); const d = Buffer.concat([h, b]), px = Math.ceil(d.length / 3), W = Math.ceil(Math.sqrt(px)), H = Math.ceil(px / W), raw = Buffer.alloc((W * 3 + 1) * H); for (let y = 0; y < H; y++) d.copy(raw, y * (W * 3 + 1) + 1, y * W * 3, Math.min(d.length, (y + 1) * W * 3));
+  const ck = (t, x) => { const l = Buffer.alloc(4); l.writeUInt32BE(x.length); const q = Buffer.concat([Buffer.from(t), x]), c = Buffer.alloc(4); c.writeUInt32BE(zlib.crc32(q)); return Buffer.concat([l, q, c]); }, ih = Buffer.alloc(13); ih.writeUInt32BE(W, 0); ih.writeUInt32BE(H, 4); ih[8] = 8; ih[9] = 2;
+  const o = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), ck('IHDR', ih), ck('IDAT', zlib.deflateSync(raw, { level: 9 })), ck('IEND', Buffer.alloc(0))]); fs.writeFileSync(f, o); return o.length; }

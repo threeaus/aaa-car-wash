@@ -1,0 +1,2 @@
+import {boot,bot,S} from './lib.mjs';
+export default async c=>{await c.page.addInitScript(()=>{Object.defineProperty(navigator,'deviceMemory',{value:3,configurable:true})});await boot(c);await c.page.evaluate(()=>ST(0,0,2));await bot(c.page);await c.page.evaluate(()=>{BOT(5,{stuck:1e9});__gameApp.tick(1/60,1)});await c.page.screenshot({path:S+'lt1.png'});await c.page.evaluate(()=>ST(72,0,60));await c.page.screenshot({path:S+'lt2.png'});console.log('[低端档]',await c.page.evaluate(()=>[__gameApp.view.lite,__gameApp.view.level,__gameApp.view.gl.drawingBufferWidth].join()))}

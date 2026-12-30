@@ -1,0 +1,8 @@
+// 车内圆边在后台补：补完的几何和一次补完的是否一样（各打一行指纹来对）、补了多久、补的时候帧间隔有没有变差。node cap.mjs dist round.mjs <车>
+import { ARC, host, ready } from './kit.mjs';
+export default async (c) => { const [car = 'sedan'] = c.args, p = c.page; await host(c, ARC({ car, cars: 0 })); await p.goto(c.url); await ready(c, 60000);
+  const r = await p.evaluate(async () => { const G = __gameApp, L = G.s.interior.meshes, n = () => L.reduce((a, m) => a + m.geometry.index.count, 0), t0 = performance.now(), gap = [[], []]; let on = 0, off = 0, l = performance.now(), idle = 0; const n0 = n(), has = 'rounding' in G;
+    while (performance.now() - t0 < 45000) { await new Promise((r) => requestAnimationFrame(r)); const q = performance.now(), b = has && G.rounding; if (b && !on) on = q; if (!b && on && !off) off = q; gap[b ? 0 : 1].push(q - l); l = q; if (!has || off) { if (++idle > 150) break; } }
+    const h = (a) => { let x = 2166136261; const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) x = Math.imul(x ^ u[i], 16777619); return x >>> 0; }; const st = (a) => { a.sort((x, y) => x - y); return a.length ? { 帧: a.length, 中位: +a[a.length >> 1].toFixed(1), 慢1成: +a[Math.floor(a.length * .9)].toFixed(1), 最长: +a[a.length - 1].toFixed(1) } : 0; };
+    let x = 0; for (const m of L) { const g = m.geometry; for (const k of ['position', 'normal', 'uv', 'aQ', 'aE']) if (g.attributes[k]) x = (Math.imul(x, 31) + h(g.attributes[k].array)) >>> 0; x = (Math.imul(x, 31) + h(g.index.array)) >>> 0; }
+    return { 三角: [n0 / 3, n() / 3], 指纹: x.toString(16), 等了: on ? Math.round(on - t0) : -1, 补了: off ? Math.round(off - on) : -1, 补时: st(gap[0]), 平时: st(gap[1]), 档: [G.view.tier, G.view.level], 错: ERRS.slice(0, 3) }; }); console.log(car, JSON.stringify(r)); };

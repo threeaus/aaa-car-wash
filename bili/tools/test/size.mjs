@@ -1,0 +1,7 @@
+// size.mjs <车> <宽x高,…>：各种窗口下洗车、选洗法、收工、车库四个画面各拍一张
+import {S,boot,bot,setCar,settle,stocked} from './lib.mjs';
+export default async c=>{const p=c.page,[car='sedan',list='2560x1080']=c.args,E=(f,a)=>p.evaluate(f,a),T=process.env.TAG||'';await boot(c);if(car!=='sedan')await setCar(p,car);await stocked(p);await bot(p);const tk=(n)=>E(n=>{for(let i=0;i<n;i++)__gameApp.tick(1/60,1,false);__gameApp.tick(1/60,1)},n);
+ for(const z of list.split(',')){const [w,h]=z.split('x').map(Number);await p.setViewportSize({width:w,height:h});await c.sleep(400);const pic=n=>p.screenshot({path:S+T+z+'_'+n+'.png'});
+  await E(()=>{const G=__gameApp;if(G.active.info.cab)G.active.press('close');G.got.clear();ST(0,0,40,2);BOT(1.6,{until:1e9})});await pic('jet');await E(()=>{LIFT();const T=__gameApp.s.tasks;ST(T.findIndex(t=>t.st===1),1,40,2);BOT(1,{until:1e9})});await pic('wheel');await E(()=>LIFT());
+  await E(()=>{const G=__gameApp;ST(G.s.tasks.length-1,0,2,2);G.s.polish(2);G.active.finish()});await tk(400);await pic('rank');await E(()=>__gameApp.active.press('gar'));for(let i=0;i<14;i++){await tk(10);await c.sleep(60)}await pic('gar');
+  await E(()=>{const G=__gameApp;G.active.press('close');for(const c of [0,1,2,4,5,6,8,9])G.got.add(c);G.active.change({key:G.s.key,cars:3,task:0,oi:0,pl:0},true)});await settle(p);await tk(120);await pic('ask');await E(()=>{const G=__gameApp;G.active.change({key:G.s.key,cars:0,task:0,oi:0,pl:0},true)});await settle(p);}}

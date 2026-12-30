@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>AAA高端洗车</title>
+  <script async src="//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b0c; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    #game { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+    #boot { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: #0b0b0c url(%COVER%) center / cover no-repeat; color: #f4f1ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; text-align: center; transition: opacity .6s, visibility .6s; }
+    @media (min-aspect-ratio: 1/1) { #boot { background-image: url(%WIDE%); } }
+    #boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 160px 0 64px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(11,11,12,0), rgba(11,11,12,.88)); }
+    h1 { margin: 0 0 26px; font-size: 28px; font-weight: 600; letter-spacing: 3px; text-indent: 3px; }
+    #track { width: 132px; height: 2px; margin: 0 auto; border-radius: 1px; background: rgba(244,241,236,.22); overflow: hidden; }
+    #bar { height: 100%; background: #f4f1ec; transform: scaleX(.02); transform-origin: 0 50%; transition: transform .25s; }
+    #tip { margin: 0; font-size: 16px; display: none; }
+    .stop #track { display: none; } .stop #tip { display: block; }
+    #again { margin-top: 22px; padding: 0 34px; height: 52px; border: 0; border-radius: 26px; background: #f4f1ec; color: #141312; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: .8px; cursor: pointer; }
+    #again[hidden] { display: none; }
+    #note { position: fixed; left: 50%; bottom: 112px; padding: 10px 18px; border-radius: 20px; background: rgba(11,11,12,.86); color: #f4f1ec; font-size: 14px; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
+    #note.on { opacity: 1; }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="AAA高端洗车"></canvas>
+  <div id="boot"><div id="foot"><h1>AAA高端洗车</h1><div id="track" role="progressbar" aria-label="正在加载"><div id="bar"></div></div><p id="tip" role="status"></p><button id="again" type="button" hidden>重新进入</button></div></div>
+  <div id="note" role="status"></div>
+  <script defer src="%APP%"></script>
+</body>
+</html>

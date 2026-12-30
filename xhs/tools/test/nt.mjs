@@ -1,0 +1,2 @@
+import {S} from './lib.mjs';
+export default async c=>{const p=c.page,E=f=>p.evaluate(f);await p.goto(c.url);for(let i=0;i<300&&!(await E(()=>!!(window.__gameApp&&__gameApp.ready)));i++)await c.sleep(60);await E(()=>{__gameApp.active.go(1)});for(let i=0;i<60;i++){const t=await E(()=>document.getElementById('note').className&&document.getElementById('note').textContent);if(t){await c.sleep(400);await p.screenshot({path:S+'note.png'});console.log('[提示]',t);return}await c.sleep(100)}console.log('[提示] 无')}
