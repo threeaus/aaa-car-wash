@@ -1,0 +1,35 @@
+{
+ "name": "sedan",
+ "radius": 0.372,
+ "width": 0.265,
+ "rim_lip_radius": 0.2852,
+ "r_bead": 0.286,
+ "r_shoulder": 0.352,
+ "tread_width": 0.2472,
+ "tread_repeat": 20,
+ "pitches": 80,
+ "tyre_h": {
+  "base": 0.5,
+  "range_mm": 1.25,
+  "note": "h_mm=(g-0.5)*2.5；u=fract(atan2(y,z)/2pi)，v=(r-r_bead)/(r_shoulder-r_bead)，图像上边=胎肩"
+ },
+ "tread_h": {
+  "depth_mm": 7.4,
+  "note": "1=胎面 0=沟底；u=fract(atan2(y,z)/2pi*tread_repeat)，v=x/tread_width+0.5，图像上边=外侧(+X)"
+ },
+ "tris": {
+  "rubber": 6240,
+  "rim": 6656,
+  "brake": 1186,
+  "caliper": 797,
+  "total": 14879
+ },
+ "rotor_radius": 0.19,
+ "caliper": {
+  "center_deg": 90,
+  "note": "中心在 +Y；绕 X 轴转 180° 可换到 -Y 侧（上下对称），不随轮转"
+ },
+ "size": "265/40 R21 105Y XL",
+ "part_attr": "corner 颜色属性 part：R=车削/摩擦/卡钳漆面 G=紧固件与中心盖 B=黑色件与盘孔；wheel_id 贴图为同内容低清版",
+ "tyre_name": "HALVREN SERAVEL GT"
+}

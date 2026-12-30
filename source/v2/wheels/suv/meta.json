@@ -1,0 +1,35 @@
+{
+ "name": "suv",
+ "radius": 0.4,
+ "width": 0.285,
+ "rim_lip_radius": 0.2725,
+ "r_bead": 0.2735,
+ "r_shoulder": 0.364,
+ "tread_width": 0.268,
+ "tread_repeat": 20,
+ "pitches": 60,
+ "tyre_h": {
+  "base": 0.5,
+  "range_mm": 1.25,
+  "note": "h_mm=(g-0.5)*2.5；u=fract(atan2(y,z)/2pi)，v=(r-r_bead)/(r_shoulder-r_bead)，图像上边=胎肩"
+ },
+ "tread_h": {
+  "depth_mm": 10.5,
+  "note": "1=胎面 0=沟底；u=fract(atan2(y,z)/2pi*tread_repeat)，v=x/tread_width+0.5，图像上边=外侧(+X)"
+ },
+ "tris": {
+  "rubber": 6000,
+  "rim": 6099,
+  "brake": 1326,
+  "caliper": 788,
+  "total": 14213
+ },
+ "rotor_radius": 0.182,
+ "caliper": {
+  "center_deg": 90,
+  "note": "中心在 +Y；绕 X 轴转 180° 可换到 -Y 侧（上下对称），不随轮转"
+ },
+ "size": "285/50 R20 116T XL",
+ "part_attr": "corner 颜色属性 part：R=车削/摩擦/卡钳漆面 G=紧固件与中心盖 B=黑色件与盘孔；wheel_id 贴图为同内容低清版",
+ "tyre_name": "HALVREN KARSTLINE A/T"
+}
