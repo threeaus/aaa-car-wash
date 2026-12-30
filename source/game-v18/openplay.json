@@ -1,0 +1,18 @@
+{
+  "detailEntry": "scenes/detail.js",
+  "customDetailEntryButton": true,
+  "subPackages": [
+    {
+      "name": "suv",
+      "entry": "scenes/suv.js"
+    },
+    {
+      "name": "sport",
+      "entry": "scenes/sport.js"
+    },
+    {
+      "name": "bits",
+      "entry": "scenes/bits.js"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="openplay-orientation" content="portrait">
+  <title>AAA高端洗车</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b0d; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #again { position: fixed; left: 50%; top: 56%; transform: translate(-50%, -50%); padding: 0 32px; height: 56px; border: 0; border-radius: 28px; background: rgba(255,255,255,.96); color: #141418; font: 700 20px sans-serif; }
+  </style>
+  <!-- Three.js 固定 r160（three@0.160.1），文件放在工程的 vendor/three 里，不引用外链 -->
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js" } }
+  </script>
+  <script src="douyin-interact-bridge-sdk.js"></script>
+</head>
+<body>
+  <canvas id="game" aria-label="AAA高端洗车"></canvas>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
