@@ -1,0 +1,46 @@
+# Secrets & local credentials
+.eleven_key
+.env
+.env.*
+
+# Platform CLI state & local upload metadata
+.douyin-interact-bridge-cli/
+
+# OS & editor files
+._*
+.DS_Store
+Thumbs.db
+
+# Caches & dependencies
+__pycache__/
+*.py[cod]
+node_modules/
+
+# Build outputs & release archives
+*.zip
+*.tgz
+旧版安装包/
+pc/build/
+pc/dist/
+bili/build/
+bili/dist/
+xhs/build/
+xhs/dist/
+xhs/publish/
+
+# Raw promo videos, work-in-progress captures & scratch files
+宣传片/
+source/pv/
+成品图/
+声音候选/
+refs/
+tools/test/
+tools/pv/
+source/v2/wheels/_dev/
+source/v2/snd/362772.mp3
+source/v2/snd/713009.mp3
+*预览二维码.png
+封面.png
+电脑版封面-*.png
+B站封面.png
+B站图标.png
