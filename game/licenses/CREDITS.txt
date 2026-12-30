@@ -1,0 +1,11 @@
+Sedan exterior: based on a 3D model by kurojishi (https://sketchfab.com/kurojishi), CC BY 4.0
+Sports car exterior: based on a 3D model by Marcio Meireles (https://sketchfab.com/marciomeireles), CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Changes to both: badges and lettering removed, panels split, geometry partly rebuilt, new materials, UVs, wheels, lighting and interior.
+Off-road car, all interiors, wheels and belongings: made for this work
+Leather, carpet, wood and concrete base textures: Poly Haven, CC0
+Interface font (fonts/WashUI.ttf): glyphs taken from Glow Sans SC (https://github.com/welai/glow-sans, see fonts/OFL-GlowSans.txt) and Anybody (https://github.com/Etcetera-Type-Co/Anybody, see fonts/OFL-Anybody.txt), both SIL OFL 1.1
+three.js r160: MIT, see three.txt
+Exterior towel sound: edited from "SFX TOONSqk_INT_Squeaky Mirror Wiping_Group 29_OWSFX" by Karla_Bezuidenhout, https://freesound.org/people/Karla_Bezuidenhout/sounds/708653/, CC0
+Interior cloth sound: "Shoe polishing - constant wiping - 221098_AshtiHari_SD100_Term4.wav" by 221098HariPotter, https://freesound.org/s/655643/, CC BY 4.0, edited (trimmed, looped, normalized)
+Interior mud sound: generated with ElevenLabs. Mud and foam relief textures: made for this work

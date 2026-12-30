@@ -1,0 +1,54 @@
+{
+  "detailEntry": "scenes/detail.js",
+  "customDetailEntryButton": true,
+  "subPackages": [
+    {
+      "name": "wet",
+      "entry": "scenes/wet.js"
+    },
+    {
+      "name": "snd",
+      "entry": "scenes/snd.js"
+    },
+    {
+      "name": "trim",
+      "entry": "scenes/trim.js"
+    },
+    {
+      "name": "cabin",
+      "entry": "scenes/cabin.js"
+    },
+    {
+      "name": "bagsedan",
+      "entry": "scenes/bagsedan.js"
+    },
+    {
+      "name": "show",
+      "entry": "scenes/show.js"
+    },
+    {
+      "name": "suv",
+      "entry": "scenes/suv.js"
+    },
+    {
+      "name": "suvin",
+      "entry": "scenes/suvin.js"
+    },
+    {
+      "name": "bagsuv",
+      "entry": "scenes/bagsuv.js"
+    },
+    {
+      "name": "sport",
+      "entry": "scenes/sport.js"
+    },
+    {
+      "name": "sportin",
+      "entry": "scenes/sportin.js"
+    },
+    {
+      "name": "bagsport",
+      "entry": "scenes/bagsport.js"
+    }
+  ]
+}
